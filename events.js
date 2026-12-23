@@ -342,5 +342,215 @@ window.EVENTS = [
     choices:[
       {label:"睡到自然醒，去河堤騎車", sub:"休息，什麼都沒賺", fx:{health:4, mind:5}, result:"風吹過來的時候，你想不起上次這麼放空是哪一年。"},
       {label:"接案", sub:"多賺一點，休息清零", fx:{cash:8000, health:-2, mind:-3, career:1}, result:"八千塊進帳，週一早上你比週五更累。"}
-    ]}
+    ]},
+  // ===== v2 meme: work =====
+  {id:"meme_ai_weekly", cat:"work", title:"老闆說要 AI 賦能", weight:2, once:true, minMonth:3, meme:"niuma",
+    text:"老闆開會宣布「人人都要用 AI 提效」，但公司不出訂閱費。同事小陳說他的週報都丟給 AI 寫，六點準時下班。訂閱一個月六百五，一年七千八。",
+    choices:[
+      {label:"自費訂閱 AI", sub:"花錢買下班時間", fx:{cash:-7800, career:2, family:3, mind:2}, result:"週報十分鐘就寫完，老闆誇你「很有 AI 思維」，你沒說錢是自己出的。"},
+      {label:"繼續手工打報告", sub:"不花錢，牛馬靠肝", fx:{career:-2, health:-2, mind:-2}, result:"你又在公司待到八點，小陳的座位早就暗了。"},
+      {label:"用免費版硬上", sub:"省錢，但得自己校稿", fx:{career:-3, mind:-1}, result:"AI 把客戶名稱寫成競爭對手的，主管在報告上畫了一個大紅圈。"}
+    ]},
+  {id:"meme_crazy_reply", cat:"work", title:"發瘋文學草稿", weight:2, once:true, minMonth:4, meme:"jingshen",
+    text:"週日晚上十點，主管傳來：「在嗎？」你打了一段：「在的，我一直都在，在公司、在夢裡、在下輩子的工位上。」手指停在送出鍵上。",
+    choices:[
+      {label:"送出", sub:"爽一秒，後果自負", fx:{mind:5, career:-5}, setFlag:"crazy_lit", result:"主管只回了一個「？」，週一他看你的眼神多了幾分小心。"},
+      {label:"刪掉，回「收到」", sub:"形象保住，內心尖叫", fx:{career:1, mind:-3}, result:"你回了收到，草稿存進備忘錄，檔名叫「總有一天」。"},
+      {label:"截圖發限動", sub:"給朋友看，只放二十四小時", fx:{mind:3, career:-1}, result:"三十個朋友回「家人們我懂」，其中一個是你同部門的同事。"}
+    ]},
+  {id:"meme_side_hustle", cat:"work", title:"斜槓的第三條槓", weight:1, once:false, minMonth:5, meme:"niuma",
+    text:"朋友介紹你下班接簡報案，一份六千。網路上說「35 歲還沒斜槓就輸了」，可是你晚上的時間早就被房貸跟孩子的功課分光了。",
+    choices:[
+      {label:"接，每週一份", sub:"現金進帳，睡眠出帳", fx:{cash:12000, health:-4, family:-3, career:1}, result:"這個月多賺一萬二，你開始在捷運上改簡報。"},
+      {label:"接一份試試", sub:"小賺，不至於傷身", fx:{cash:6000, health:-1, mind:1}, result:"客戶改了七版，最後選回第一版。"},
+      {label:"不接", sub:"下班就是下班", fx:{mind:2, family:2}, result:"你關掉那篇文章，陪孩子拼完了一整盒積木。"}
+    ]},
+  {id:"meme_yunchuan_boss", cat:"work", title:"暈船新處長", weight:1, once:true, minMonth:8, meme:"yun_chuan",
+    text:"新來的處長第一次一對一就說：「阿哲，你是這個部門我最看好的人。」還說明年有個副理缺。你回家整晚嘴角都放不下來，誰懂。",
+    choices:[
+      {label:"主動扛下他的專案", sub:"拚升遷，先付出", fx:{career:5, health:-3, family:-4}, setFlag:"boss_ship", result:"你週末也在回處長訊息，後來才聽說他對每個人都這樣講。"},
+      {label:"保持距離照常做", sub:"不暈船，也少點機會", fx:{career:-1, mind:1}, result:"你笑著點頭，心裡提醒自己：船再大也是會晃的。"}
+    ]},
+
+  // ===== v2 meme: loan =====
+  {id:"meme_bnpl_phone", cat:"loan", title:"零利率的溫柔", weight:1, once:true, minMonth:3, meme:"kua",
+    text:"舊手機電池撐不到中午。新手機四萬二，「24 期零利率，每月只要一千七」。你打開信用卡 APP，上面已經掛著五筆分期。",
+    choices:[
+      {label:"分期買新機", sub:"月付一千七，第六筆分期", fx:{cash:-1750, credit:40000, mind:3}, result:"新手機拍照很清楚，清楚到看得見帳單上每一筆分期。"},
+      {label:"換電池繼續用", sub:"一千五，再撐兩年", fx:{cash:-1500, mind:-1}, result:"師傅說這支手機還很健康，你說那就好，至少有一個是。"}
+    ]},
+  {id:"meme_influencer_leverage", cat:"loan", title:"網紅說不借就是虧", weight:1, once:true, minMonth:6, meme:"facai",
+    text:"短影音裡的理財網紅說：「信貸利率三趴，ETF 殖利率六趴，不借就是虧。」留言一片「財富自由我來了」。你的信貸額度還能動用十萬。",
+    choices:[
+      {label:"借十萬全部進場", sub:"套利的夢，槓桿的現實", fx:{credit:100000, invest:100000, mind:-4}, setFlag:"meme_leverage", result:"你每天醒來第一件事是看美股收盤，第二件事是算利息。"},
+      {label:"只借三萬試試", sub:"小槓桿，小心臟", fx:{credit:30000, invest:30000, mind:-1}, result:"你開了一張試算表，每天更新，比更新家庭相簿還勤勞。"},
+      {label:"不借，照原本定期定額", sub:"慢慢來，少點刺激", fx:{mind:1}, result:"三個月後，那個網紅上傳了一支「我為什麼停損」。"}
+    ]},
+  {id:"meme_min_payment", cat:"loan", title:"最低應繳一千八", weight:2, once:false, minMonth:4, meme:"shayan",
+    text:"這期卡費一萬八，帳單上用大字寫著「最低應繳金額 1,800 元」。你盯著那個數字，有種被溫柔陷害的感覺。",
+    choices:[
+      {label:"只繳最低", sub:"現金留著，循環利息開跑", fx:{cash:-1800, credit:16200, mind:1}, result:"這個月手頭很寬，下個月帳單多了一行「循環利息」。"},
+      {label:"全額繳清", sub:"帳戶瘦一圈，心裡輕一點", fx:{cash:-18000, mind:2}, result:"餘額見底了，但你那晚睡得比較沉。"}
+    ]},
+
+  // ===== v2 meme: family =====
+  {id:"meme_banwei_kid", cat:"family", title:"爸你身上有班味", weight:2, once:false, minMonth:2, meme:"banwei",
+    text:"女兒抱你的時候突然皺眉：「爸，你身上有班味。」你問那是什麼味道，她說：「就是很累、很臭臉、一直看手機的味道。」",
+    choices:[
+      {label:"週末把手機鎖進抽屜", sub:"斷線兩天，訊息爆炸", fx:{family:6, mind:2, career:-3}, result:"週一你回了八十則訊息，女兒說這週的爸爸「比較香」。"},
+      {label:"帶她去買手搖飲賠罪", sub:"一百二十塊的和解", fx:{cash:-120, family:2, mind:1}, result:"她邊喝邊說「班味有淡一點」，你知道這是看在飲料的面子上。"},
+      {label:"笑說「這是養你的味道」", sub:"嘴硬，氣氛結凍", fx:{family:-3, mind:-1}, result:"她沒笑，轉身去找媽媽了。"}
+    ]},
+  {id:"meme_parent_group", cat:"family", title:"家長群組的 +1", weight:2, once:false, minMonth:3, meme:"shayan",
+    text:"晚上十一點，班級家長群組有人提議每家出一千五買教師節禮物，下面立刻二十八個「+1」。你的手指懸在螢幕上，整個傻眼。",
+    choices:[
+      {label:"也回 +1", sub:"一千五買個平安", fx:{cash:-1500, family:1}, result:"禮物是一個按摩椅墊，老師回了三十個愛心貼圖。"},
+      {label:"私訊班代建議改寫卡片", sub:"省錢，可能被貼標籤", fx:{family:-1, mind:2}, result:"隔天公告改成「自由參加」，你成了大家口中的「那位爸爸」。"}
+    ]},
+  {id:"meme_elder_quantum", cat:"family", title:"爸轉發的量子水壺", weight:1, once:true, minMonth:5, meme:"xiaosi",
+    text:"爸在家族群組轉發「每天喝量子能量水，三高通通退散」，還附上訂單截圖：八千八，刷的是你給他的附卡。笑死，但又笑不太出來。",
+    choices:[
+      {label:"打給客服退貨", sub:"錢拿回來，爸不開心", fx:{family:-3, mind:-1}, result:"退貨成功了，爸三天沒在群組貼早安圖。"},
+      {label:"讓他留著，順便陪他回診", sub:"錢算了，帶他看真醫生", fx:{cash:-8800, family:4, mind:-1}, result:"醫生說水壺沒效，但多喝水是好事，爸堅持那是水壺的功勞。"}
+    ]},
+  {id:"meme_concert_soldout", cat:"family", title:"三秒完售", weight:1, once:true, minMonth:7, meme:"pofang",
+    text:"老婆學生時代最愛的樂團辦十週年演唱會。你設了四個鬧鐘、開了三台裝置，十點整按下去，畫面跳出「已售完」，當場破防。",
+    choices:[
+      {label:"熬夜排官方加場", sub:"再拚一次，隔天上班像殭屍", fx:{cash:-6400, health:-2, family:5, career:-1}, result:"你搶到山頂區兩張，她在現場跟著大合唱，你覺得值了。"},
+      {label:"帶她去小型 Livehouse", sub:"兩千塊，換個方式浪漫", fx:{cash:-2000, family:3, mind:2}, result:"台上是沒聽過的樂團，她說好久沒有跟你這樣站著聽歌了。"},
+      {label:"算了，在家看直播片段", sub:"不花錢，她有點失落", fx:{family:-3, mind:-1}, result:"她看了十分鐘就關掉，說「好像也沒那麼想去」。"}
+    ]},
+
+  // ===== v2 meme: invest =====
+  {id:"meme_shareholder_gift", cat:"invest", title:"零股換紀念品", weight:1, once:true, minMonth:4, meme:"xiaosi",
+    text:"網路流行「買一股領股東會紀念品」，有人一年領了三十份，沙拉油多到用不完。你算了一下，買二十檔零股大約一萬二，委託代領還得另外付手續費。",
+    choices:[
+      {label:"跟風買二十檔", sub:"錢變股票，換一櫃小東西", fx:{cash:-14000, invest:12000, family:2, mind:2}, result:"年底家裡多了六把傘、八瓶洗碗精，還有一個不知道做什麼用的保溫杯。"},
+      {label:"不跟，專心存 ETF", sub:"省事，少點樂趣", fx:{mind:-1, family:-1}, result:"鄰居拿著第五把紀念傘從你面前走過。"}
+    ]},
+  {id:"meme_graduate", cat:"invest", title:"從股市畢業", weight:1, once:true, minMonth:10, meme:"pofang",
+    text:"同事阿凱把存款全押兩倍槓桿 ETF，這週大跌，他在群組說：「各位，我畢業了，下週去公園踩點。」你帳上也有一檔，虧了兩成五。",
+    choices:[
+      {label:"停損出場", sub:"認賠，不想睡公園", fx:{invest:-40000, cash:30000, mind:-3}, result:"你賣在接近最低點，阿凱說「至少你有拿到畢業證書」。"},
+      {label:"抱著不動", sub:"沒賣就不算賠", fx:{invest:-15000, mind:-5}, result:"你把 APP 移到手機最後一頁，假裝它不存在。"},
+      {label:"加碼攤平", sub:"別人恐懼我貪婪", fx:{cash:-30000, invest:20000, mind:-6}, result:"你說這叫逆勢操作，老婆說這叫賭。"}
+    ]},
+  {id:"meme_lottery_pool", cat:"invest", title:"頭獎累積十五億", weight:1, once:false, minMonth:2, meme:"facai",
+    text:"大樂透頭獎衝到十五億，辦公室發起合買，一人五百。午休時大家都在討論中了要先買哪裡的房子，還有人已經在擬辭職信。",
+    choices:[
+      {label:"跟團五百", sub:"買一張發財幻想", fx:{cash:-500, mind:3, career:1}, result:"開獎中了四百塊，二十個人分，每人二十元，大家還是笑得很開心。"},
+      {label:"自己再加碼三千", sub:"萬一呢", fx:{cash:-3500, mind:1, career:1}, result:"你對了三遍號碼，中了一個普獎，淨虧三千一。"},
+      {label:"不跟", sub:"省五百，冒一點風險", fx:{mind:-2, career:-1}, result:"開獎前一晚你夢到他們中了，只有你沒有。"}
+    ]},
+  {id:"meme_blindbox_hidden", cat:"invest", title:"盲盒也算資產嗎", weight:1, once:true, minMonth:3, meme:"zhenxiang",
+    text:"你一直說盲盒是智商稅，結果陪女兒抽了一盒，開出隱藏款。二手社團有人喊價六千，女兒抱著它不放。",
+    choices:[
+      {label:"說服女兒賣掉", sub:"六千入袋，女兒心碎", fx:{cash:6000, family:-4}, result:"你把六千存進她的帳戶，她說那不一樣。"},
+      {label:"留著，再陪她抽一盒", sub:"真香，一盒三百九", fx:{cash:-390, family:4, mind:2}, result:"第二盒開出重複款，你們父女倆笑到停不下來。"}
+    ]},
+
+  // ===== v2 meme: mind =====
+  {id:"meme_sticker_mishap", cat:"mind", title:"精神狀態良好", weight:1, once:true, minMonth:3, meme:"jingshen",
+    text:"你在部門群組誤傳了一張自己做的貼圖：一顆煎歪的荷包蛋笑著比讚，配字「精神狀態良好」。總經理也在群組裡，已讀 32。",
+    choices:[
+      {label:"收回並道歉", sub:"保住形象，尷尬一整天", fx:{career:1, mind:-2}, result:"訊息收回了，但截圖已經傳到別的群組。"},
+      {label:"順勢說是部門吉祥物", sub:"自嘲救場，賭總經理的笑點", fx:{mind:4, career:-1}, result:"總經理沒回，但三個同事私下來跟你要貼圖檔。"}
+    ]},
+  {id:"meme_screen_time", cat:"mind", title:"螢幕時間報告", weight:2, once:false, minMonth:2, meme:"shayan",
+    text:"手機跳出每週報告：每日平均螢幕時間 6 小時 12 分，其中短影音 4 小時。你本來只是睡前想滑「一支就好」，整個傻眼。",
+    choices:[
+      {label:"買鬧鐘，手機放客廳充電", sub:"一千二，熬過戒斷期", fx:{cash:-1200, mind:2, health:3, family:1}, result:"前三天手很癢，第四天你發現自己十一點就睡著了。"},
+      {label:"繼續滑，這是唯一的放鬆", sub:"滑得很爽，隔天很廢", fx:{mind:1, health:-3, career:-2}, result:"演算法比你老婆還懂你，這件事讓你有點發毛。"}
+    ]},
+  {id:"meme_tangping_sunday", cat:"mind", title:"躺平還是內捲", weight:2, once:false, minMonth:4, meme:"tangping",
+    text:"週日下午，同事在社群曬出第三張證照，配文「35 歲，持續升級」。你正躺在沙發上，手邊是半包洋芋片。線上課程限時特價六千八。",
+    choices:[
+      {label:"報名線上課", sub:"捲起來，週末沒了", fx:{cash:-6800, career:4, mind:-3, family:-1}, result:"上完第一章你才發現，內容跟你上個月做的報告一模一樣。"},
+      {label:"心安理得躺平", sub:"今天的我不捲", fx:{mind:5, health:1, career:-2}, result:"你睡了一個長長的午覺，醒來時天空是粉紅色的。"}
+    ]},
+  {id:"meme_malou_viral", cat:"mind", title:"嗎嘍文學爆紅", weight:1, once:true, minMonth:5, meme:"malou",
+    text:"你半夜在 Threads 發了一句：「嗎嘍也有嗎嘍的尊嚴，今天準時下班，香蕉自己買。」隔天三萬讚，還有人認出照片角落你的公司識別證。",
+    choices:[
+      {label:"開專頁繼續寫", sub:"找到出口，被同事看見", fx:{mind:5, career:-3}, setFlag:"meme_viral", result:"留言區全是同溫層打工人，你第一次覺得自己被理解。"},
+      {label:"連夜刪文", sub:"保住飯碗，有點可惜", fx:{mind:-2, career:1}, result:"文章刪了，截圖還活著，連你媽都傳給你。"}
+    ]},
+
+  // ===== v2 meme: health =====
+  {id:"meme_step_rank", cat:"health", title:"部門步數排行榜", weight:1, once:true, minMonth:3, meme:"xiaosi",
+    text:"公司辦健康月，步數最後一名要請全組喝手搖，十二杯大約七百。你目前倒數第二，倒數第一是正在請育嬰假的同事。笑死。",
+    choices:[
+      {label:"每天提早兩站下車走路", sub:"健康加分，早起二十分鐘", fx:{health:4, mind:1, family:-1}, result:"你衝到第五名，膝蓋第一次開口跟你說話。"},
+      {label:"把手機綁在電風扇上", sub:"作弊，被抓會很糗", fx:{career:-2, mind:2}, result:"你一晚走了四萬步，隔天人資在群組發了一張「請大家誠實」的公告。"},
+      {label:"直接認輸請飲料", sub:"花錢免運動", fx:{cash:-700, health:-1, career:1}, result:"大家喝得很開心，還一致推舉你當明年的主辦人。"}
+    ]},
+  {id:"meme_ergonomic_chair", cat:"health", title:"打工人也需要好椅子", weight:1, once:true, minMonth:6, meme:"niuma",
+    text:"上個月開始，你的下背一直痠，坐超過一小時就得站起來。網路上說「人體工學椅是牛馬最好的投資」，一張一萬六。",
+    choices:[
+      {label:"買那張一萬六", sub:"投資脊椎，荷包會痛", fx:{cash:-16000, health:4, mind:1}, result:"椅子舒服到你加班都不覺得累，這好像不完全是好事。"},
+      {label:"買網拍兩千元款", sub:"便宜，撐不撐得住看運氣", fx:{cash:-2000, health:-1}, result:"三週後椅背往後一倒，你差點跟著一起倒。"},
+      {label:"去復健科做治療", sub:"找出原因，要請假", fx:{cash:-1500, health:3, career:-1}, result:"治療師說問題不在椅子，在你的坐姿。"}
+    ]},
+  {id:"meme_delivery_recap", cat:"health", title:"外送年度回顧", weight:1, once:false, minMonth:12, meme:"kua",
+    text:"外送平台寄來你的年度回顧：今年點了 214 單，光運費和小費就一萬一，凌晨點炸物的次數是「全區前 5%」。哭啊。",
+    choices:[
+      {label:"買便當盒開始帶飯", sub:"顧身體，晚上要備菜", fx:{cash:-800, health:3, family:1, mind:-1}, result:"第一週的便當很豐盛，第三週變成白飯配肉鬆。"},
+      {label:"訂外送會員免運", sub:"年費一千四，運費歸零", fx:{cash:-1490, mind:2, health:-2}, result:"免運之後你點得更多了，平台真的很懂你。"}
+    ]},
+
+  // ===== v2 meme: insurance =====
+  {id:"meme_pet_hairtie", cat:"insurance", title:"貓吞了髮圈", weight:1, once:true, minMonth:4, meme:"pofang",
+    text:"家裡的貓吞了女兒的髮圈，照內視鏡夾出來花了兩萬六。櫃台貼著寵物險海報：「年繳五千八，手術最高賠七成。」看到帳單那一刻你破防了。",
+    choices:[
+      {label:"付清並投保寵物險", sub:"為下一次買保障", fx:{cash:-31800, family:3, mind:1}, setFlag:"meme_pet_ins", result:"貓在提籠裡瞪你，好像在說這筆錢是牠賺來的。"},
+      {label:"付清，自己存貓咪基金", sub:"不保，風險自己扛", fx:{cash:-26000, mind:-1}, result:"你在冰箱上貼了一張「貓咪基金」的存錢表，第二個月就忘了填。"}
+    ]},
+  {id:"meme_pet_claim", cat:"insurance", title:"說好的智商稅呢", weight:3, once:true, minMonth:10, requires:{flag:"meme_pet_ins"}, meme:"zhenxiang",
+    text:"你以前說寵物險是智商稅。這個月貓因為尿道結石住院四天，帳單三萬四，保險公司核賠兩萬三。真香。續保通知說年繳要漲到七千二。",
+    choices:[
+      {label:"收下理賠，續保", sub:"保障不斷，保費變貴", fx:{cash:-18200, family:3, mind:2}, result:"貓回家後吃著處方飼料，一臉嫌棄，你覺得很安心。"},
+      {label:"收下理賠，不續保", sub:"賺到一次就收手", fx:{cash:-11000, mind:-1}, result:"你說貓應該不會再生病了吧，貓沒有回答你。"}
+    ]},
+  {id:"meme_screen_crack", cat:"insurance", title:"去年說螢幕險是給盤子買的", weight:1, once:true, minMonth:5, meme:"shayan",
+    text:"兒子把你的手機從餐桌掃到地上，螢幕裂成蜘蛛網。你想起去年在門市跟店員說「螢幕險是給盤子買的」。原廠換螢幕要九千八。",
+    choices:[
+      {label:"原廠維修", sub:"一次到位，九千八", fx:{cash:-9800, mind:-1}, result:"新螢幕很亮，亮到照得出你當初拒絕投保的表情。"},
+      {label:"路邊快修", sub:"兩千八，品質看緣分", fx:{cash:-2800, mind:-1, career:-1}, result:"觸控偶爾失靈，你在會議中不小心撥了電話給老闆。"},
+      {label:"貼一張保護貼繼續用", sub:"一百五，每天刮手指", fx:{cash:-150, health:-1, mind:-2}, result:"每次滑手機都像在玩拼圖。"}
+    ]},
+
+  // ===== v2 meme: life =====
+  {id:"meme_drink_queue", cat:"life", title:"新品排隊四十分鐘", weight:2, once:false, minMonth:1, meme:"niuma",
+    text:"老婆傳來一張手搖店新品的照片：「好想喝。」店門口要排四十分鐘，外送要等九十分鐘，運費加小費一百二。",
+    choices:[
+      {label:"下班去排隊", sub:"四十分鐘換老婆的笑臉", fx:{cash:-260, family:4, mind:-1}, result:"你排在一群穿制服的學生後面，覺得自己是整條隊伍裡最老的牛馬。"},
+      {label:"叫外送", sub:"省時間，運費比飲料貴", fx:{cash:-380, family:2}, result:"飲料送到時冰塊全化了，老婆說「心意有到就好」。"},
+      {label:"說網紅飲料都一個樣", sub:"省錢，換一個白眼", fx:{family:-3, mind:1}, result:"隔週你自己偷偷去喝了，真香，但你一個字都沒說。"}
+    ]},
+  {id:"meme_subscription_bucket", cat:"life", title:"訂閱制全家桶", weight:1, once:true, minMonth:6, meme:"kua",
+    text:"你終於點開信用卡明細：影音三家、音樂一家、雲端空間、健身 APP、孩子的學習平台，每月合計兩千一百四。其中三個你連密碼都忘了。",
+    choices:[
+      {label:"砍到剩兩個，退掉年繳", sub:"拿回退款，家人抗議", fx:{cash:2400, family:-3, mind:2}, result:"兒子發現卡通沒了，抗議了一整個晚餐。"},
+      {label:"揪朋友拼家庭方案", sub:"便宜一半，多一個追帳群組", fx:{cash:-1100, family:1, mind:-1}, result:"從此你每個月都要在群組裡追三個朋友付錢。"},
+      {label:"全部留著", sub:"錢包哭啊，但什麼都看得到", fx:{cash:-2140, family:2, mind:1}, result:"你們家能看的片比看得完的時間多太多了。"}
+    ]},
+  {id:"meme_neighbor_post", cat:"life", title:"社區社團的爆笑貼文", weight:1, once:true, minMonth:4, meme:"xiaosi",
+    text:"鄰居在社區社團貼了一張照片：「哪一戶陽台掛了一排同款四角褲，像在升旗？」留言兩百則都在笑，照片角落是你家的窗型冷氣。",
+    choices:[
+      {label:"留言認領自嘲", sub:"化尷尬為人氣，老婆崩潰", fx:{mind:3, family:-2}, result:"你成了社區名人，主委說今年中秋烤肉要請你上台致詞。"},
+      {label:"買烘衣機從此不晾", sub:"一萬八，買回尊嚴", fx:{cash:-18000, family:3, mind:2}, result:"老婆說烘衣機早該買了，你沒說是因為那篇貼文。"},
+      {label:"假裝不知道，改晾室內", sub:"不花錢，衣服有霉味", fx:{health:-1, mind:-1}, result:"同事問你最近是不是換了洗衣精，你笑笑沒回答。"}
+    ]},
+  {id:"meme_camping_gear", cat:"life", title:"露營就是花錢去受苦", weight:1, once:true, minMonth:5, meme:"zhenxiang",
+    text:"你曾說露營是「花錢去外面睡不好」。同事借你一套裝備試了一次，孩子玩到不想回家，現在你的購物車裡有四萬五的帳篷、天幕和行動電源。",
+    choices:[
+      {label:"全套下單", sub:"真香，荷包重傷", fx:{cash:-45000, family:6, mind:3}, result:"裝備把後車廂塞滿了，孩子把下次的營地都選好了。"},
+      {label:"先去一次豪華露營", sub:"不用搭帳，一晚八千八", fx:{cash:-8800, family:4, mind:2}, result:"孩子說這不算真的露營，但也睡得很香。"},
+      {label:"跟同事收二手", sub:"一萬二，裝備有點歷史", fx:{cash:-12000, family:4, mind:1}, result:"第一晚帳篷就漏水，你們全家擠在車上看星星。"}
+    ]},
+  {id:"meme_brand_deal", cat:"life", title:"業配找上門", weight:3, once:true, minMonth:8, requires:{flag:"meme_viral"}, meme:"facai",
+    text:"你的嗎嘍文專頁漲到兩萬粉，有廠商私訊：「一篇業配八千，幫我們推一款能量飲。」你開始幻想哪天辭職當全職創作者。",
+    choices:[
+      {label:"接業配", sub:"八千入袋，粉絲可能翻臉", fx:{cash:8000, mind:-1, career:-1}, result:"有人留言「連嗎嘍都被收買了」，但那八千是真的。"},
+      {label:"婉拒，只寫真心話", sub:"守住初心，少賺一筆", fx:{mind:3}, result:"粉絲說你是最後一片淨土，你看著帳戶覺得這片淨土有點貧瘠。"}
+    ]},
 ];
