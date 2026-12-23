@@ -1,20 +1,20 @@
-// Deploy index.html + events.js as a Cloudflare Worker (no KV needed).
+// Deploy index.html + content.js as a Cloudflare Worker (no KV needed).
 // Usage: node deploy.mjs
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
-let events = "";
-try { events = readFileSync(new URL("./events.js", import.meta.url), "utf8"); } catch {}
+let content = "";
+try { content = readFileSync(new URL("./content.js", import.meta.url), "utf8"); } catch {}
 
 const workerCode = `
 const HTML = ${JSON.stringify(html)};
-const EVENTS = ${JSON.stringify(events)};
+const CONTENT = ${JSON.stringify(content)};
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname === "/events.js") {
-      return new Response(EVENTS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
+    if (url.pathname === "/content.js") {
+      return new Response(CONTENT, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
     }
     return new Response(HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
   },
