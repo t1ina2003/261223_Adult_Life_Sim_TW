@@ -78,9 +78,24 @@ const SPEC = Object.freeze({
     'career',
     'credit',
   ]),
+  ALLOWED_MEMES: Object.freeze([
+    'pofang',
+    'banwei',
+    'niuma',
+    'tangping',
+    'zhenxiang',
+    'yun_chuan',
+    'shayan',
+    'kua',
+    'xiaosi',
+    'malou',
+    'jingshen',
+    'facai',
+  ]),
 });
 
 const ALLOWED_FX_SET = new Set(SPEC.ALLOWED_FX_KEYS);
+const ALLOWED_MEME_SET = new Set(SPEC.ALLOWED_MEMES);
 const KNOWN_CAT_SET = new Set(SPEC.CATEGORIES);
 
 // 8 種結局（依判定優先順序）
@@ -707,6 +722,12 @@ function auditEvents(events) {
   for (const cat of SPEC.CATEGORIES) catCounts[cat] = 0;
   const unknownCats = {};
 
+  const memeCounts = {};
+  for (const m of SPEC.ALLOWED_MEMES) memeCounts[m] = 0;
+  let memePresentCount = 0;
+  let memeMissingCount = 0;
+  const invalidMemes = [];
+
   const idMap = new Map();
   const missingIds = [];
   const fxUnknownKeys = [];
@@ -741,6 +762,16 @@ function auditEvents(events) {
       catCounts[cat] += 1;
     } else {
       unknownCats[cat] = (unknownCats[cat] || 0) + 1;
+    }
+
+    // meme 欄位檢查（無 meme 欄位的舊事件只統計數量不報錯）
+    if (!ev || ev.meme === undefined) {
+      memeMissingCount += 1;
+    } else if (typeof ev.meme === 'string' && ALLOWED_MEME_SET.has(ev.meme)) {
+      memeCounts[ev.meme] += 1;
+      memePresentCount += 1;
+    } else {
+      invalidMemes.push({ id: label, value: ev.meme });
     }
 
     // weight / month 合理性
@@ -845,6 +876,10 @@ function auditEvents(events) {
     totalEvents: events.length,
     catCounts,
     unknownCats,
+    memeCounts,
+    memePresentCount,
+    memeMissingCount,
+    invalidMemes,
     missingIds,
     duplicateIds,
     fxUnknownKeys,
@@ -1191,7 +1226,7 @@ function simulateOneRun(events, strategy, rng) {
       state.loans.credit = Math.max(0, state.loans.credit - payment);
     }
 
-    if (month % 3 === 0) { if (state.mind > 0 && state.mind < 60) state.mind++; if (state.health > 0 && state.health < 60) state.health++; }
+    if (month % 4 === 0) { if (state.mind > 0 && state.mind < 60) state.mind++; if (state.health > 0 && state.health < 60) state.health++; }
 
     // 3. 抽取事件並由策略選擇
     const ev = drawEvent(events, state, month, lastEventId, rng);
@@ -1505,6 +1540,29 @@ function printReport({ eventsPath, usedFallback, warning, runs, seed, qa, result
       `  [異常] 未知/未填 cat：${unknownCatEntries.map(([k, v]) => `${k}(${v})`).join(', ')}`
     );
   }
+
+  // meme 欄位檢查與分佈
+  if (qa.invalidMemes.length === 0) {
+    console.log(
+      `meme 欄位檢查：通過（已標註 ${qa.memePresentCount} 筆 | 無 meme 舊事件 ${qa.memeMissingCount} 筆，不報錯）`
+    );
+  } else {
+    console.log(
+      `  [異常] meme 欄位不在 12 種白名單內共 ${qa.invalidMemes.length} 筆（合法 ${qa.memePresentCount} 筆 | 無 meme 舊事件 ${qa.memeMissingCount} 筆）：`
+    );
+    for (const item of qa.invalidMemes) {
+      console.log(`    - 事件 ${item.id}：meme=${JSON.stringify(item.value)}`);
+    }
+  }
+  const memeLine1 = SPEC.ALLOWED_MEMES.slice(0, 6)
+    .map((m) => `${m}:${qa.memeCounts[m]}`)
+    .join(' | ');
+  const memeLine2 = SPEC.ALLOWED_MEMES.slice(6)
+    .map((m) => `${m}:${qa.memeCounts[m]}`)
+    .join(' | ');
+  console.log(`meme 分佈（白名單 12 種，無 meme 舊事件 ${qa.memeMissingCount} 筆）：`);
+  console.log(`  ${memeLine1}`);
+  console.log(`  ${memeLine2}`);
 
   // id 重複
   if (qa.duplicateIds.length === 0 && qa.missingIds.length === 0) {
