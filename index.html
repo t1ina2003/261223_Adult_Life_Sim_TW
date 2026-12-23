@@ -413,7 +413,7 @@ function month(){
  s.income+=s.salary;s.paid+=mortgage+car+credit;
  s.mortgage=Math.max(0,s.mortgage-9000);s.car-=car;s.credit-=credit;
  s.cash+=rows.reduce((n,row)=>n+row[1],0);cover();
- if(s.month%3===0){if(s.mind>0&&s.mind<60)s.mind++;if(s.health>0&&s.health<60)s.health++;}
+ if(s.month%4===0){if(s.mind>0&&s.mind<60)s.mind++;if(s.health>0&&s.health<60)s.health++;}
  s.phase='book';status();play('coin');play('buzz',.27);
  node('h2','第 '+s.month+' 月帳本');ledger(rows,true);
  s.phase=s.mind?'event':'end';if(s.mind)s.event=draw();save();

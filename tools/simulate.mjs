@@ -1226,7 +1226,7 @@ function simulateOneRun(events, strategy, rng) {
       state.loans.credit = Math.max(0, state.loans.credit - payment);
     }
 
-    if (month % 3 === 0) { if (state.mind > 0 && state.mind < 60) state.mind++; if (state.health > 0 && state.health < 60) state.health++; }
+    if (month % 4 === 0) { if (state.mind > 0 && state.mind < 60) state.mind++; if (state.health > 0 && state.health < 60) state.health++; }
 
     // 3. 抽取事件並由策略選擇
     const ev = drawEvent(events, state, month, lastEventId, rng);
