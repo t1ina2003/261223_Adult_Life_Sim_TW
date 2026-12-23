@@ -50,9 +50,46 @@ dd{margin:0;font-weight:700}
 textarea{width:100%}
 @media(max-height:720px){section,.cover{padding:12px}p{margin:6px 0;font-size:14px}.money{margin:4px 0}.choice{padding-block:5px}header{padding-bottom:7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+main{position:relative;overflow:hidden;background:radial-gradient(ellipse at 48% 45%,#684781,#26396b 53%,#101934 95%)}
+header{position:relative;padding-top:6px}
+header .money{margin-top:13px}
+.row{padding-right:52px;color:#ffdb83}
+#sound{position:absolute;right:0;top:-9px;width:48px;height:48px;min-height:48px;border-radius:50%;background:#ffffff14;color:#ffdf95;border-color:#ffffff36;padding:11px}
+#sound[aria-pressed=true] .waves,#sound[aria-pressed=false] .cross{display:none}
+.money div:last-child{padding-top:6px}
+section{background:linear-gradient(145deg,#fffdf3,#ffe5bf);box-shadow:0 6px #bc765d,0 10px 24px #0e123855,inset 0 0 0 3px white;max-height:100%;overflow:auto}
+.tag{background:#ffd65c;color:#492640;border:2px solid white;box-shadow:1px 3px #51234233;transform:rotate(-3deg);border-radius:9px}
+h1,h2{font-family:system-ui,sans-serif;font-weight:900;color:#38203b}
+h1{margin-top:9px;text-shadow:2px 3px #ffbc79;transform:rotate(-2deg)}
+.primary{background:linear-gradient(115deg,#d43e2a,#ad2055);box-shadow:0 4px #771e36}
+.choice{box-shadow:0 3px #e6b68d}
+button{transition:transform .31s cubic-bezier(.2,2,.45,1)}
+button:active{transform:scale(.95);transition-duration:55ms}
+.face{float:right;width:102px;margin:0 0 4px 8px;padding:0;border:0;background:none;box-shadow:none;font-size:12px;color:#462441}
+.face svg{width:68px;height:62px;margin:auto;filter:drop-shadow(1px 3px 0 #52204336)}
+.face span{display:inline-block;background:#baf2e4;border:2px solid white;border-radius:8px;padding:1px 5px;transform:rotate(4deg);box-shadow:1px 2px #47203935}
+.event p{margin-bottom:4px}
+.event h2{font-size:20px}
+.event{animation:deal .36s ease-out}
+.end{animation:flip .55s ease-out}
+.face svg{animation:pop .46s .08s both}
+#person>g{animation:breathe 3.6s ease-in-out infinite}
+#lamp circle{animation:flicker 12s infinite}
+@keyframes deal{from{opacity:0;transform:translateY(44px) rotate(4deg)}75%{transform:translateY(-3px) rotate(-1deg)}}
+@keyframes flip{from{opacity:0;transform:perspective(850px) rotateY(88deg)}}
+@keyframes pop{from{transform:scale(.1) rotate(-25deg)}65%{transform:scale(1.14) rotate(9deg)}}
+@keyframes breathe{50%{transform:translateY(-2.6px)}}
+@keyframes flicker{0%,80%,82%,84%,100%{opacity:1}81%,83%{opacity:.62}}
+.fx{position:absolute;pointer-events:none;z-index:3;font-weight:bold;font-size:14px}
+.fly{background:#fff9ee;border-radius:8px;padding:3px 6px;white-space:nowrap}
+.coin,.bill,.note{text-align:center;line-height:21px;width:23px;height:23px;border-radius:50%;background:#ffdc53;border:2px solid #dc8426;color:#925226}
+.bill,.note{background:white;border:2px dashed #e98572;color:#ac372c;border-radius:2px;height:30px}
+.note{width:32px;height:23px;background:#adffd7;color:#155347;border-color:#388774}
+@media(max-height:740px),(max-width:360px){.choice{padding-block:4px;margin-top:6px}.choice small{margin:0;font-size:12px}.event p{line-height:1.4}.stats{gap:5px}figure{min-height:68px}.event{padding:12px}}
 </style>
 <main>
 <header>
+<button id="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="cross" d="M16 9l6 6m0-6-6 6"/></svg></button>
 <div class="row"><b id="age"></b><span id="month"></span></div>
 <div class="money"><div><small>現金 NT$</small><b id="cash"></b></div><div><small>負債總額 NT$</small><b id="debt"></b></div></div>
 <div class="stats" id="stats"></div>
@@ -110,11 +147,12 @@ textarea{width:100%}
 <g id="family" fill="#432e38" opacity="0"><circle cx="161" cy="136" r="12"/><path d="M146 174q1-40 20-31l14 29 16 9v26h-9l-4-17Z"/><circle cx="104" cy="174" r="9"/><path d="M96 201q-4-23 11-22l14 17 8 18-7 3-9-13Z"/></g>
 <!-- Seated figure -->
 <path fill="#242837" d="M116 189l26-11 29 14q6 4 6 11l-1 19q17 5 6 9h-18l-3-27-9 3-1 24q15 5 7 10h-19l-3-30q-22-5-20-22"/>
-<g id="person" style="transform-origin:133px 189px">
+<g id="person" style="transform-origin:133px 189px"><g>
 <path d="M113 191q-2-46 17-45 17 0 21 37l-15 12Z" fill="#333848"/>
 <path d="M123 160l12 23 24 9" fill="none" stroke="#444a59" stroke-width="10" stroke-linecap="round"/>
 <path d="M126 152l-3-10q-10-23 10-24 22 0 17 20l3 6-5 1q-1 9-12 6l-2 7Z" fill="#402f36"/>
 <path d="M121 143l-5-16 5 1-2-6q17-13 32 2l2 7-14-1-5 10Z" fill="#202431"/>
+</g>
 </g>
 <!-- Desk and lamp -->
 <path d="M238 181l86 43 41-20-87-42Z" fill="#6f392c" opacity=".6"/>
@@ -231,7 +269,117 @@ function node(tag,txt,cls='',parent=card){
 function button(label,fn,cls='primary',parent=card){
  const el=node('button',label,cls,parent);el.onclick=fn;return el;
 }
+// Original line drawings. Only constant artwork is inserted as SVG.
+const path=(d,fill='none')=>`<path d="${d}" fill="${fill}"/>`;
+const eye=(x,y,r,fill='white')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const pair=art=>art+'<g transform="translate(80 0) scale(-1 1)">'+art+'</g>';
+const dots=pair(eye(27,33,2,'#352338')),tears='#7cddff',pink='#ff637f';
+const faces={
+ pofang:['破防了家人們',pair(path('M16 25l15 7-13 4M22 36Q5 38 4 53Q18 43 25 39Z',tears))+path('M28 53Q40 31 52 53Z',pink)],
+ banwei:['班味洗不掉',pair(path('M15 30h18q-8 22-18 0','#957594')+path('M18 25h12'))+path('M34 49h12M35 59h10l-2 5 4 7H33l4-7Z',pink)],
+ niuma:['牛馬打卡中',pair(path('M15 25Q2 21 7 4Q11 15 24 14Z','#fff9e1'))+dots+path('M22 49C22 35 58 35 58 49S22 63 22 49Z','#ffb5ac')+path('M33 47v3m14-3v3')],
+ tangping:['先躺五分鐘',path('M5 57h70v10H5Z','#a7cdfd')+path('M6 46Q6 29 37 29T74 46Q76 58 41 58T6 46Z','#ffe07c')+path('M21 43q4 6 9 0m9 0q4 6 9 0M56 23h9l-9 9h9M66 7h11L66 18h11')],
+ zhenxiang:['再一口就好',pair(path('M16 33q8-14 16 0'))+path('M24 42q16 21 32 0M39 49q12 22 14-4Z',pink)+path('M60 18l5-13 3 10 9 2-10 4-3 8Z','white')],
+ yun_chuan:['暈到靠岸',pair(path('M25 40C-3 20 23 16 25 25C34 13 47 28 25 40Z',pink))+path('M34 46q6 10 12 0')],
+ shayan:['我看了什麼',pair(eye(25,32,11)+eye(29,30,1))+path('M34 51h12M66 27Q78 40 68 43Q60 43 66 27Z',tears)],
+ kua:['哭啊',pair(path('M19 31h11v29l-11-5Z',tears)+path('M16 31l14-6'))+eye(40,49,7,pink)],
+ xiaosi:['笑到沒電',pair(path('M18 24l12 7-12 4'))+path('M18 40Q40 46 62 40Q41 80 18 40Z',pink)],
+ malou:['嗎嘍上線',pair(eye(12,36,10,'#e79759')+eye(25,34,11,'#fff1ce'))+dots+path('M31 45q-14 10 9 10t9-10M35 48h10','#ffb287')],
+ jingshen:['精神狀態良好',pair(path('M33 35q-3-17-14-9t2 13q10 1 6-7l-4 1'))+path('M26 46l6 5 7-5 7 5 7-5M33 12Q25-1 44 6l8-3')],
+ facai:['發財在即',pair(eye(25,32,12,'#ffbe22')+path('M28 27h-5q-6 4 2 5t1 5h-5M25 24v16'))+path('M32 47q8 10 16 0')]
+};
+function sticker(e){
+ const gentle=e.cat==='mind'||e.cat==='health';
+ const auto={work:s.career<40?'pofang':s.mind<55?'banwei':'niuma',loan:s.cash<80000?'kua':'shayan',
+ family:s.family>=75?'yun_chuan':'malou',invest:s.invest<180000?'pofang':'facai',
+ insurance:'shayan',health:'tangping',mind:'tangping',life:s.mind<45?'tangping':['zhenxiang','xiaosi','jingshen'][s.month%3]};
+ const id=Object.hasOwn(faces,e.meme)?e.meme:auto[e.cat]||'malou';
+ const [label,art]=faces[id],b=button('',()=>{play('boop');motion(b,[0,-13,12,-7,0].map(a=>({transform:'rotate('+a+'deg)'})),330)},'face');
+ const head=id==='tangping'?'':path('M10 37C10 0 70 0 70 37Q74 62 40 62T10 37Z','#ffdb76');
+ b.innerHTML='<svg viewBox="0 0 80 72" aria-hidden="true" stroke="#382039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+head+art+'</svg>';
+ node('span',gentle?'照顧好自己':label,'',b);
+}
+const mute=$('sound'),stage=card.parentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let audio,muted=false;
+try{muted=localStorage.getItem('azhe-muted')==='1'}catch{}
+function syncSound(){
+ mute.setAttribute('aria-pressed',String(muted));
+ mute.setAttribute('aria-label','靜音');
+}
+syncSound();
+function unlock(){
+ if(muted)return;
+ try{
+ audio??=new (window.AudioContext||window.webkitAudioContext)();
+ if(audio.state==='suspended')audio.resume().catch(()=>{});
+ }catch{}
+}
+const tunes={
+ click:[[560,320,.055]],boop:[[310,880,.14],[760,520,.09,.12]],
+ coin:[[988,988,.12],[1480,1480,.21,.075]],buzz:[[148,88,.18,0,'sawtooth']],
+ good:[392,494,587,784].map((n,i)=>[n,n,.15,i*.075]),
+ bad:[[440,146,.38]],alarm:[[440,530,.18],[440,530,.18,.25]],
+ end:[330,440,554,494,659,880].map((n,i)=>[n,n,i===5?.5:.19,i*.14,'triangle'])
+};
+function play(name,delay=0){
+ if(!audio||muted)return;
+ for(const [hz,to,len,offset=0,type='sine'] of tunes[name]){
+ const t=audio.currentTime+delay+offset,o=audio.createOscillator(),g=audio.createGain();
+ o.type=type;o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(to,t+len);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(type==='sawtooth'?.025:.075,t+.009);
+ g.gain.exponentialRampToValueAtTime(.0001,t+len);
+ o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len+.01);
+ }
+}
+document.addEventListener('click',ev=>{
+ if(mute.contains(ev.target)){
+ muted=!muted;syncSound();
+ try{localStorage.setItem('azhe-muted',muted?'1':'0')}catch{}
+ if(muted){audio?.close().catch(()=>{});audio=null;return}
+ }
+ unlock();if(ev.target.closest('button'))play('click');
+},true);
+function motion(el,frames,duration,delay=0){
+ if(reduce.matches||!el.animate){if(el.classList.contains('fx'))el.remove();return}
+ const a=el.animate(frames,{duration,delay,easing:'ease-out',fill:'both'});
+ a.onfinish=()=>{a.cancel();if(el.classList.contains('fx'))el.remove()};
+}
+function shower(kind){
+ for(let i=0;i<14;i++){
+ const paper=kind==='ribbon',type=kind==='coin'&&i%2?'note':kind;
+ const el=node('span',paper?'':type==='bill'?'帳':'$','fx '+type,stage);
+ el.setAttribute('aria-hidden','true');
+ el.style.cssText='left:'+(4+i*7%92)+'%;top:-32px';
+ if(paper)Object.assign(el.style,{width:'7px',height:'15px',background:colors[i%4]});
+ motion(el,[{transform:'translateY(0)'},{opacity:1,offset:.62},{transform:'translate(18px,96dvh) rotate('+(250+i*31)+'deg)',opacity:0}],950+i%5*95,i%3*72);
+ }
+}
+function feedback(before){
+ const cash=s.cash-before.cash,critical=!s.health||!s.mind;
+ const score=stats.reduce((v,k)=>v+s[k]-before[k],0)+(cash+s.invest-before.invest+before.credit-s.credit)/5000;
+ if(cash>0)play('coin');else if(cash<0||s.credit>before.credit)play('buzz');
+ const good=!critical&&score>0,bad=critical||score<0;
+ if(critical||['health','mind'].some(k=>before[k]>20&&s[k]<=20))play('alarm',.2);
+ else if(good||bad)play(good?'good':'bad',.18);
+ if(reduce.matches)return;
+ if(bad)motion(stage,[0,-4,4,-2,0].map(x=>({transform:'translateX('+x+'px)'})),240);
+ if(!critical&&good)shower('ribbon');
+ const payment=cash-Math.max(0,s.credit-before.credit);
+ if(cash>=20000&&!critical)shower('coin');else if(payment<=-20000)shower('bill');
+ const box=stage.getBoundingClientRect();
+ card.querySelectorAll('.delta').forEach((el,i)=>{
+ const [label,n]=s.changes[i];if(!n)return;
+ const k=Object.keys(names).find(key=>names[key]===label);
+ const target=$('stats').children[stats.indexOf(k)]||$(k==='credit'?'debt':'cash');
+ const a=el.getBoundingClientRect(),b=target.getBoundingClientRect();
+ const f=node('span',el.textContent,'fx fly '+(el.classList.contains('up')?'up':'down'),stage);
+ f.setAttribute('aria-hidden','true');
+ Object.assign(f.style,{left:a.left-box.left+'px',top:a.top-box.top+'px'});
+ motion(f,[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.78},{opacity:0,transform:'translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale(.75)'}],820,i*65);
+ });
+}
 function status(){
+ stage.querySelectorAll('.fx').forEach(el=>el.remove());
  const count=s.month-(s.phase==='event'||s.phase==='book'?1:0);
  $('age').textContent='阿哲　'+(35+Math.floor(count/12))+' 歲';
  $('month').textContent='第 '+(s.month||1)+' 月 / 120';
@@ -266,7 +414,7 @@ function month(){
  s.mortgage=Math.max(0,s.mortgage-9000);s.car-=car;s.credit-=credit;
  s.cash+=rows.reduce((n,row)=>n+row[1],0);cover();
  if(s.month%3===0){if(s.mind>0&&s.mind<60)s.mind++;if(s.health>0&&s.health<60)s.health++;}
- s.phase='book';status();
+ s.phase='book';status();play('coin');play('buzz',.27);
  node('h2','第 '+s.month+' 月帳本');ledger(rows,true);
  s.phase=s.mind?'event':'end';if(s.mind)s.event=draw();save();
  button('跳過結算',render,'');timer=setTimeout(render,1100);
@@ -286,7 +434,7 @@ function choose(c){
  const raise=Math.round(s.salary*(s.career>=70?.04:s.career>=50?.02:0));
  s.salary+=raise;s.changes.push(['月薪',raise]);
  }
- s.result=c.result||'這個月，你做了自己的選擇。';s.phase='result';save();render();
+ s.result=c.result||'這個月，你做了自己的選擇。';s.phase='result';save();render();feedback(before);
 }
 function ending(){
  if(!s.mind)return ['精神警戒重啟人生','你決定暫停工作，請信任的人陪你尋求專業協助。此刻，先照顧自己。'];
@@ -301,7 +449,7 @@ function ending(){
 function render(){
  clearTimeout(timer);status();
  if(s.phase==='event'){
- const e=s.event;
+ const e=s.event;card.className='event';sticker(e);
  node('span',cats[e.cat]||'生活','tag');node('h2',e.title);node('p',e.text);
  for(const c of e.choices){
  const b=button(c.label,()=>choose(c),'choice');
@@ -318,6 +466,7 @@ function render(){
  if(s.month===120||!s.health||!s.mind)button('查看結局',()=>{s.phase='end';save();render()});
  else button('下一月　→',month);
  }else if(s.phase==='end'){
+ card.className='end';play(s.health&&s.mind?'end':'alarm');
  const [title,story]=ending();
  node('span',(s.month===120?'十年帳本':'人生帳本')+' · '+s.month+' 個月','tag');
  node('h2',title);node('p',story);
@@ -325,7 +474,7 @@ function render(){
  node('p',stats.map(k=>names[k]+s[k]).join('　')).style.fontSize='13px';
  const a=node('div','','actions');button('再玩一次',start,'',a);button('分享結局',share,'primary',a);
  }else{
- card.className='cover';node('h1','成年人模擬器');node('strong','房貸還沒繳完');
+ card.className='cover';node('span','牛馬的十年，誰懂啊','tag');node('h1','成年人模擬器');node('strong','房貸還沒繳完');
  node('p','從 35 歲開始，每月替阿哲做一個選擇，看看十年後的家會是什麼模樣。');
  const a=node('div','','actions');
  let saved;try{saved=read(localStorage.getItem(key))}catch{}
