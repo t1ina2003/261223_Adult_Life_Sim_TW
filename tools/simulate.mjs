@@ -36,11 +36,11 @@ const SPEC = Object.freeze({
     car: 9800,
     credit: 6500,
   }),
-  INIT_SALARY: 85000,
+  INIT_SALARY: 82000,
   FIXED_EXPENSES: Object.freeze({
-    insurance: 3800,
-    familySupport: 14000,
-    living: 13000,
+    insurance: 4200,
+    familySupport: 16000,
+    living: 15000,
   }),
   INIT_STATS: Object.freeze({
     health: 72,
@@ -101,7 +101,7 @@ const ENDINGS = Object.freeze([
     id: 'debt_free',
     name: '無債一身輕',
     crisis: false,
-    rule: '完賽 120 回合：車貸與信貸皆歸零，且 (cash + invest) >= 剩餘總負債（淨資產轉正、足以結清房貸）',
+    rule: '完賽 120 回合：車貸與信貸皆歸零，且 (cash + invest) >= 2,000,000（只剩房貸慢慢還）',
   },
   {
     id: 'family_asset',
@@ -1108,7 +1108,7 @@ function classifyEnding(state) {
   if (
     state.loans.car === 0 &&
     state.loans.credit === 0 &&
-    state.cash + state.invest >= totalDebt
+    state.cash + state.invest >= 2000000
   ) {
     return 'debt_free';
   }
@@ -1190,6 +1190,8 @@ function simulateOneRun(events, strategy, rng) {
       state.cash -= payment;
       state.loans.credit = Math.max(0, state.loans.credit - payment);
     }
+
+    if (month % 3 === 0) { if (state.mind > 0 && state.mind < 60) state.mind++; if (state.health > 0 && state.health < 60) state.health++; }
 
     // 3. 抽取事件並由策略選擇
     const ev = drawEvent(events, state, month, lastEventId, rng);

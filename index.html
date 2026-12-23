@@ -181,7 +181,7 @@ pick('先留作預備金','精神 +2',{mind:2},'你把這筆錢留給下一個�
 ].map(([cat,title,text,...choices])=>({cat,title,text,choices,id:'local_'+title,requires:cat==='loan'?{stat:'credit',gte:1000}:title==='停損線'?{stat:'invest',gte:35000}:undefined}));
 const valid=e=>e&&typeof e.title==='string'&&Array.isArray(e.choices)&&e.choices.length>=2&&e.choices.every(c=>c&&typeof c.label==='string');
 const events=Array.isArray(window.EVENTS)?window.EVENTS.filter(valid):[];
-const initial=()=>({month:0,salary:85000,cash:180000,invest:250000,mortgage:6800000,car:520000,credit:280000,health:72,mind:68,family:70,career:60,income:0,paid:0,flags:[],seen:[],last:[],phase:'home',advance:0});
+const initial=()=>({month:0,salary:82000,cash:180000,invest:250000,mortgage:6800000,car:520000,credit:280000,health:72,mind:68,family:70,career:60,income:0,paid:0,flags:[],seen:[],last:[],phase:'home',advance:0});
 let s=initial(),timer,shared=false;
 const key='azhe-v1',debt=()=>s.mortgage+s.car+s.credit;
 function save(){if(!shared)try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
@@ -261,10 +261,11 @@ function ledger(rows,animate=false){
 function month(){
  s.month++;s.advance=0;
  const mortgage=Math.min(s.mortgage,26500),car=Math.min(s.car,9800),credit=Math.min(s.credit,6500);
- const rows=[['薪水',s.salary],['房貸',-mortgage],['車貸',-car],['信貸',-credit],['保費',-3800],['家用',-14000],['生活費',-13000]].filter(x=>x[1]);
+ const rows=[['薪水',s.salary],['房貸',-mortgage],['車貸',-car],['信貸',-credit],['保費',-4200],['家用',-16000],['生活費',-15000]].filter(x=>x[1]);
  s.income+=s.salary;s.paid+=mortgage+car+credit;
  s.mortgage=Math.max(0,s.mortgage-9000);s.car-=car;s.credit-=credit;
  s.cash+=rows.reduce((n,row)=>n+row[1],0);cover();
+ if(s.month%3===0){if(s.mind>0&&s.mind<60)s.mind++;if(s.health>0&&s.health<60)s.health++;}
  s.phase='book';status();
  node('h2','第 '+s.month+' 月帳本');ledger(rows,true);
  s.phase=s.mind?'event':'end';if(s.mind)s.event=draw();save();
@@ -290,7 +291,7 @@ function choose(c){
 function ending(){
  if(!s.mind)return ['精神警戒重啟人生','你決定暫停工作，請信任的人陪你尋求專業協助。此刻，先照顧自己。'];
  if(!s.health)return ['身體先倒下','你和家人重新分配日常的責任，為治療與休息留出時間。'];
- if(!debt())return ['無債一身輕','最後一筆貸款已經清償。下個月，薪水可以有新的去處了。'];
+ if(!s.car&&!s.credit&&s.cash+s.invest>=2000000)return ['無債一身輕','車貸和信貸都清了，存款也站上兩百萬。只剩房貸，慢慢還，不怕了。'];
  if(s.family>=85)return ['家庭就是資產','孩子還記得那些你趕回家吃飯的晚上。'];
  if(s.invest<=100000)return ['投資翻車倖存者','存摺薄了些，你也重新認識了自己能承擔的風險。'];
  if(s.career<35)return ['職場黑鍋王','你翻開履歷，開始尋找一個能好好分工的地方。'];
